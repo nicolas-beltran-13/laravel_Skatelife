@@ -1,22 +1,30 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
-// Página de inicio
+// Ruta principal
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Autenticación
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+// Rutas de autenticación
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('register');
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
 
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Ruta protegida de ejemplo
+Route::get('/dashboard', function () {
+    if (!session()->has('usuario')) {
+        return redirect()->route('login');
+    }
+    $usuario = session('usuario');
+    return view('dashboard', compact('usuario'));
+})->name('dashboard');
 // Tienda y productos
 Route::get('/shop', function () {
     return view('shop');
@@ -39,11 +47,6 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-// Dashboard (para usuarios autenticados)
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
-
 // Admin dashboard
 Route::get('/admin-dashboard', function () {
     return view('admin_dashboard');
@@ -63,48 +66,37 @@ Route::get('/footer', function () {
     return view('footer');
 })->name('footer');
 
-// Perfil (si lo tienes)
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
 // Rutas para los archivos pro1 a pro8
 Route::get('/pro1', function () {
-    return view('pro1');
+    return view('productos.pro1');
 })->name('pro1');
 
 Route::get('/pro2', function () {
-    return view('pro2');
+    return view('productos.pro2');
 })->name('pro2');
 
 Route::get('/pro3', function () {
-    return view('pro3');
+    return view('productos.pro3');
 })->name('pro3');
 
 Route::get('/pro4', function () {
-    return view('pro4');
+    return view('productos.pro4');
 })->name('pro4');
 
 Route::get('/pro5', function () {
-    return view('pro5');
+    return view('productos.pro5');
 })->name('pro5');
 
 Route::get('/pro6', function () {
-    return view('pro6');
+    return view('productos.pro6');
 })->name('pro6');
 
 Route::get('/pro7', function () {
-    return view('pro7');
+    return view('productos.pro7');
 })->name('pro7');
 
 Route::get('/pro8', function () {
-    return view('pro8');
+    return view('productos.pro8');
 })->name('pro8');
 
 require __DIR__.'/auth.php';

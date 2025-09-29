@@ -1,39 +1,45 @@
-@php
-    $hideNavFooter = true;
-@endphp
+@extends('layouts.auth')
 
-@extends('layouts.app')
-
-@section('title', 'Iniciar Sesión')
+@section('title', 'Iniciar Sesión - SkateLife')
 
 @section('content')
-    <div class="login-container">
-        <div class="login-form">
-            <h2>INICIAR SESIÓN</h2>
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
+<div class="overlay">
+    <div class="container">
+        <h2>INICIAR SESIÓN</h2>
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-                <div class="form-group">
-                    <label for="email">Usuario / Correo</label>
-                    <input type="text" id="email" name="email" required autofocus>
-                </div>
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
-                <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+            <div class="form-group">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+            </div>
 
-                <button type="submit" class="btn-login">ENTRAR</button>
+            <div class="form-group">
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" name="contrasena" required>
+            </div>
 
-                <div class="register-link">
-                    <p>¿No tienes cuenta?</p>
-                    <a href="{{ route('register') }}">Regístrate</a>
-                </div>
-            </form>
+            <button type="submit" class="btn-login">ENTRAR</button>
+        </form>
+
+        <div class="register-link">
+            <p>¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate aquí</a></p>
         </div>
     </div>
-@endsection
-
-@section('styles')
-    <link href="{{ asset('css/auth.css') }}" rel="stylesheet">
+</div>
 @endsection
