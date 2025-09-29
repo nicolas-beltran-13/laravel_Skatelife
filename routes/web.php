@@ -73,12 +73,38 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-// routes/web.php
 
-use App\Http\Controllers\ProductController; // Asegúrate de importar el controlador
+// Rutas para los archivos pro1 a pro8
+Route::get('/pro1', function () {
+    return view('pro1');
+})->name('pro1');
 
+Route::get('/pro2', function () {
+    return view('pro2');
+})->name('pro2');
 
-// Ruta para mostrar un producto específico
-Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.detail');
+Route::get('/pro3', function () {
+    return view('pro3');
+})->name('pro3');
+
+Route::get('/pro4', function () {
+    return view('pro4');
+})->name('pro4');
+
+Route::get('/pro5', function () {
+    return view('pro5');
+})->name('pro5');
+
+Route::get('/pro6', function () {
+    return view('pro6');
+})->name('pro6');
+
+Route::get('/pro7', function () {
+    return view('pro7');
+})->name('pro7');
+
+Route::get('/pro8', function () {
+    return view('pro8');
+})->name('pro8');
 
 require __DIR__.'/auth.php';
