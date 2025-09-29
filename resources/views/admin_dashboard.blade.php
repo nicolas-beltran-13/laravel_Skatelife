@@ -46,7 +46,14 @@
       <li class="nav-item"><a class="nav-link" href="../modelo/productos.php">Productos</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/usuarios.php">Usuarios</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/envios.php">Envíos</a></li>
-      <li class="nav-item"><a class="nav-link text-danger" href="../login.php">Cerrar sesión</a></li>
+      <li class="nav-item">
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button type="submit" class="btn btn-link nav-link text-danger" style="display:inline; padding:0; border:none; background:none;">
+            Cerrar sesión
+          </button>
+        </form>
+      </li>
     </ul>
   </div>
 </nav>

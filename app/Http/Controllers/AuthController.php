@@ -17,6 +17,12 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    // Mostrar formulario de registro
+    public function showRegisterForm()
+    {
+        return view('auth.register');
+    }
+
     // Procesar login
     public function login(Request $request)
     {
@@ -29,8 +35,8 @@ class AuthController extends Controller
         $usuario = Usuario::where('correo', $request->correo)->first();
 
         if ($usuario && Hash::check($request->contrasena, $usuario->contrasena)) {
-            // Autenticar manualmente
-            session(['usuario' => $usuario]);
+            // Autenticar con Laravel Auth
+            Auth::login($usuario);
             return redirect()->route('home')->with('success', '¡Bienvenido ' . $usuario->nombre . '!');
         }
 
@@ -40,50 +46,46 @@ class AuthController extends Controller
     }
 
     // Mostrar formulario de registro
- // Procesar registro
+    // Procesar registro
     public function register(Request $request)
     {
         $request->validate([
-        'numIde' => 'required|integer|unique:usuarios,numIde',
-        'name' => 'required|string|max:50',
-        'apellidos' => 'required|string|max:50',
-        'fechaNacimiento' => 'required|date',
-        'direccion' => 'required|string|max:25',
-        'telefono' => 'required|integer',
-        'email' => 'required|email|unique:usuarios,correo',
-        'password' => 'required|string|min:6|confirmed',
+            'numIde' => 'required|digits_between:1,10|unique:usuarios,numIde',
+            'name' => 'required|string|max:50',
+            'apellidos' => 'required|string|max:50',
+            'fechaNacimiento' => 'required|date',
+            'direccion' => 'required|string|max:25',
+            'telefono' => 'required|digits_between:1,10',
+            'email' => 'required|email|unique:usuarios,correo',
+            'password' => 'required|string|min:6|confirmed',
         ]);
 
-    // Calcular edad
-    $fechaNacimiento = Carbon::parse($request->fechaNacimiento);
-    $edad = $fechaNacimiento->age;
+        // Calcular edad
+        $fechaNacimiento = Carbon::parse($request->fechaNacimiento);
+        $edad = $fechaNacimiento->age;
 
-    // Crear usuario
-    $usuario = Usuario::create([
-        'numIde' => $request->numIde,
-        'nombre' => $request->name,
-        'apellidos' => $request->apellidos,
-        'fechaNacimiento' => $request->fechaNacimiento,
-        'edad' => $edad,
-        'direccion' => $request->direccion,
-        'telefono' => $request->telefono,
-        'correo' => $request->email,
-        'contrasena' => Hash::make($request->password),
-    ]);
-    
-    // Crear cliente asociado
-    Cliente::create([
-        'fk_idusuario' => $usuario->pk_idusuario,
-        'tipodeusuario' => 'cliente',
-        'cli_fecharegistro' => now(),
-    ]);
+        // Crear usuario
+        $usuario = Usuario::create([
+            'numIde' => $request->numIde,
+            'nombre' => $request->name,
+            'apellidos' => $request->apellidos,
+            'fechaNacimiento' => $request->fechaNacimiento,
+            'edad' => $edad,
+            'direccion' => $request->direccion,
+            'telefono' => $request->telefono,
+            'correo' => $request->email,
+            'contrasena' => Hash::make($request->password),
+        ]);
 
-    return redirect()->route('login')->with('success', '¡Registro exitoso! Ahora puedes iniciar sesión.');
+        return redirect()->route('login')->with('success', '¡Registro exitoso! Ahora puedes iniciar sesión.');
     }
+
     // Procesar logout
     public function logout(Request $request)
     {
-        $request->session()->forget('usuario');
-        return redirect()->route('home')->with('success', 'Has cerrado sesión correctamente.');
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login')->with('success', 'Has cerrado sesión correctamente.');
     }
 }

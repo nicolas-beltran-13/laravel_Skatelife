@@ -25,18 +25,31 @@ Route::get('/dashboard', function () {
     $usuario = session('usuario');
     return view('dashboard', compact('usuario'));
 })->name('dashboard');
+
+Route::get('/home', function () {
+    if (!session()->has('usuario')) {
+        return redirect()->route('login');
+    }
+    $usuario = session('usuario');
+    return view('dashboard', compact('usuario'));
+})->name('home');
+use App\Models\Producto;
+use App\Http\Controllers\CartController;
+
 // Tienda y productos
 Route::get('/shop', function () {
-    return view('shop');
+    $productos = Producto::all();
+    return view('shop', compact('productos'));
 })->name('shop');
 
 Route::get('/detail', function () {
     return view('detail');
 })->name('detail');
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::get('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+Route::get('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 
 Route::get('/checkout', function () {
     return view('checkout');
@@ -99,4 +112,4 @@ Route::get('/pro8', function () {
     return view('productos.pro8');
 })->name('pro8');
 
-require __DIR__.'/auth.php';
+# require __DIR__.'/auth.php'; // Comentado para evitar conflicto con autenticación personalizada

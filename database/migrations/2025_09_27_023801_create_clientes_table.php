@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('usuarios');
+            $table->unsignedBigInteger('fk_idusuario');
+            $table->foreign('fk_idusuario')->references('pk_idusuario')->on('usuarios')->onDelete('cascade');
             $table->string('tipodeusuario');
             $table->date('cli_fecharegistro');
             $table->timestamps();

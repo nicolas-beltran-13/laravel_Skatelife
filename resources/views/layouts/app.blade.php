@@ -135,21 +135,21 @@
                             </div>
                             <a href="{{ route('contact') }}" class="nav-item nav-link">Contacto</a>
                         </div>
-                        <div class="navbar-nav ml-auto py-0">
-                            @auth
-                                <a href="{{ route('dashboard') }}" class="nav-item nav-link">Mi Cuenta</a>
-                                <a href="{{ route('logout') }}" class="nav-item nav-link"
-                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    Cerrar Sesión
-                                </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
-                            @else
-                                <a href="{{ route('login') }}" class="nav-item nav-link">Iniciar Sesión</a>
-                                <a href="{{ route('register') }}" class="nav-item nav-link">Registrarse</a>
-                            @endauth
-                        </div>
+            <div class="navbar-nav ml-auto py-0">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="nav-item nav-link">Mi Cuenta</a>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                    <a href="{{ route('logout') }}" class="nav-item nav-link"
+                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        Cerrar Sesión
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="nav-item nav-link">Iniciar Sesión</a>
+                    <a href="{{ route('register') }}" class="nav-item nav-link">Registrarse</a>
+                @endauth
+            </div>
                     </div>
                 </nav>
                 <!-- Carrusel -->

@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('administradores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('usuarios');
+            $table->unsignedBigInteger('usuario_id');
+            $table->foreign('usuario_id')->references('pk_idusuario')->on('usuarios')->onDelete('cascade');
             $table->string('registrarproducto', 30);
             $table->string('control', 25);
             $table->string('coordinador', 100);

@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('moderadores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('usuarios');
+            $table->unsignedBigInteger('usuario_id');
+            $table->foreign('usuario_id')->references('pk_idusuario')->on('usuarios')->onDelete('cascade');
             $table->string('registroacciones', 25);
             $table->string('permisosmoderacion', 25);
             $table->string('normas', 100);

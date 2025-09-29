@@ -9,16 +9,16 @@ return new class extends Migration
     public function up()
     {
         Schema::create('usuarios', function (Blueprint $table) {
-            $table->id();
-            $table->integer('numIde');
+            $table->bigIncrements('pk_idusuario');
+            $table->integer('numIde', 10);
             $table->string('nombre');
             $table->string('apellidos');
             $table->date('fechaNacimiento');
             $table->integer('edad');
             $table->string('direccion', 25);
-            $table->integer('telefono');
+            $table->string('telefono', 11);
             $table->string('correo');
-            $table->string('contraseña', 20);
+            $table->string('contrasena', 40);
             $table->timestamps();
         });
     }

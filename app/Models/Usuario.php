@@ -3,15 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Usuario extends Model
+class Usuario extends Authenticatable
 {
     use HasFactory;
 
     protected $table = 'usuarios';
     protected $primaryKey = 'pk_idusuario';
-    public $timestamps = true;
 
     protected $fillable = [
         'numIde',
@@ -22,9 +21,10 @@ class Usuario extends Model
         'direccion',
         'telefono',
         'correo',
-        'contrasena'
+        'contrasena',
     ];
 
-    protected $keyType = 'int';
-    public $incrementing = true;
+    protected $hidden = [
+        'contrasena',
+    ];
 }
