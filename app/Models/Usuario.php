@@ -22,6 +22,7 @@ class Usuario extends Authenticatable
         'telefono',
         'correo',
         'contrasena',
+        'is_admin',
     ];
 
     protected $hidden = [

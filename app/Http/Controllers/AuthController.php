@@ -37,7 +37,18 @@ class AuthController extends Controller
         if ($usuario && Hash::check($request->contrasena, $usuario->contrasena)) {
             // Autenticar con Laravel Auth
             Auth::login($usuario);
-            return redirect()->route('home')->with('success', '¡Bienvenido ' . $usuario->nombre . '!');
+
+            $allowedAdmins = [
+                'nicolas@skatelife.com',
+                'angel@skatelife.com',
+                'juanestaban@skatelife.com',
+            ];
+
+            if (in_array($usuario->correo, $allowedAdmins)) {
+                return redirect()->route('admin.dashboard')->with('success', '¡Bienvenido ' . $usuario->nombre . '!');
+            } else {
+                return redirect('/')->with('success', '¡Bienvenido ' . $usuario->nombre . '!');
+            }
         }
 
         return back()->withErrors([
