@@ -56,8 +56,8 @@ Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ContactController;
 
 // Contacto
 Route::get('/contact', function () {
