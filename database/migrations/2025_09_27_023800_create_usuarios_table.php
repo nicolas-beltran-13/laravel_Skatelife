@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('usuarios', function (Blueprint $table) {
             $table->bigIncrements('pk_idusuario');
-            $table->integer('numIde', 10);
+            $table->integer('numIde');
             $table->string('nombre');
             $table->string('apellidos');
             $table->date('fechaNacimiento');

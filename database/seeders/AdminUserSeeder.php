@@ -24,6 +24,7 @@ class AdminUserSeeder extends Seeder
                 'telefono' => 11111111111,
                 'correo' => 'nicolas@skatelife.com',
                 'contrasena' => Hash::make('skatelife123'),
+                'is_admin' => true,
             ],
             [
                 'numIde' => 222222222,
@@ -35,6 +36,7 @@ class AdminUserSeeder extends Seeder
                 'telefono' => 22222222222,
                 'correo' => 'angel@skatelife.com',
                 'contrasena' => Hash::make('skatelife123'),
+                'is_admin' => true,
             ],
             [
                 'numIde' => 333333333,
@@ -46,6 +48,7 @@ class AdminUserSeeder extends Seeder
                 'telefono' => 33333333333,
                 'correo' => 'juanestaban@skatelife.com',
                 'contrasena' => Hash::make('skatelife123'),
+                'is_admin' => true,
             ],
         ];
 
