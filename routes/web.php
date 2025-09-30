@@ -72,7 +72,8 @@ Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.stor
 // Admin dashboard
 Route::get('/admin-dashboard', function () {
     $ultimosProductos = \App\Models\Producto::orderBy('created_at', 'desc')->take(5)->get();
-    return view('admin_dashboard', compact('ultimosProductos'));
+    $productosMayorCantidad = \App\Models\Producto::orderBy('cantidad', 'desc')->take(5)->get();
+    return view('admin_dashboard', compact('ultimosProductos', 'productosMayorCantidad'));
 })->name('admin.dashboard');
 
 // Admin products
