@@ -55,15 +55,38 @@ Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
 
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\OrderController;
+
 // Contacto
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+// Checkout order
+Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.store');
+
 // Admin dashboard
 Route::get('/admin-dashboard', function () {
     return view('admin_dashboard');
 })->name('admin.dashboard');
+
+// Admin products
+use App\Http\Controllers\ProductController;
+Route::get('/admin/products/create', [ProductController::class, 'create'])->name('admin.products.create');
+Route::post('/admin/products', [ProductController::class, 'store'])->name('admin.products.store');
+
+// Admin inventory
+use App\Http\Controllers\InventarioController;
+Route::get('/admin/inventario/create', [InventarioController::class, 'create'])->name('admin.inventario.create');
+Route::post('/admin/inventario', [InventarioController::class, 'store'])->name('admin.inventario.store');
+
+// Admin categoria
+use App\Http\Controllers\CategoriaController;
+Route::get('/admin/categoria/create', [CategoriaController::class, 'create'])->name('admin.categoria.create');
+Route::post('/admin/categoria', [CategoriaController::class, 'store'])->name('admin.categoria.store');
 
 // 404
 Route::get('/404', function () {

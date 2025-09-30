@@ -279,6 +279,6 @@
     <!-- Template Javascript -->
     <script src="{{ asset('js/main.js') }}"></script>
     <!-- Vite JS -->
-    @vite(['resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </body>
 </html>

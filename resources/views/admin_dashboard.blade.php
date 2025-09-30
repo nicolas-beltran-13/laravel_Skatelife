@@ -41,9 +41,10 @@
     <ul class="navbar-nav ml-auto">
       <li class="nav-item"><a class="nav-link" href="../modelo/categorias.php">Categorías</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/clientes.php">Clientes</a></li>
-      <li class="nav-item"><a class="nav-link" href="../modelo/inventario.php">Inventario</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ route('admin.inventario.create') }}">Crear Movimiento Inventario</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ route('admin.categoria.create') }}">Crear Categoría</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/pedidos.php">Pedidos</a></li>
-      <li class="nav-item"><a class="nav-link" href="../modelo/productos.php">Productos</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ route('admin.products.create') }}">Crear Producto</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/usuarios.php">Usuarios</a></li>
       <li class="nav-item"><a class="nav-link" href="../modelo/envios.php">Envíos</a></li>
       <li class="nav-item">

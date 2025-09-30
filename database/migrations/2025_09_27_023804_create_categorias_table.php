@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
             $table->string('NombreCategoria', 50);
-            $table->string('talla', 4);
+            $table->string('talla', 10);
             $table->string('colores', 45);
             $table->string('modelo', 30);
             $table->timestamps();
