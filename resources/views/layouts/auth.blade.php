@@ -10,9 +10,12 @@
             font-family: 'Arial', sans-serif;
             background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIQ0EAf7NKvvWTIJ8KsVw-ZH_DUfGFRqUuYz1FzJPJ0AzfueBro8MfA6Wuz34dK4g1PQc&usqp=CAU') no-repeat center center fixed;
             background-size: cover;
-            color: #fff;
-            margin: 0;
-            padding: 0;
+            color: #fff;    
+             max-width: 700px;  
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 20px #ff6600;
+            margin: auto;
         }
 
         .overlay {
@@ -20,7 +23,7 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             padding: 40px 0;
         }
 
@@ -63,6 +66,24 @@
         }
 
         form input:focus {
+            outline: none;
+            border-color: #ffaa33;
+            box-shadow: 0 0 8px #ffaa33;
+        }
+
+        form select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 2px solid #ff6600;
+            font-size: 15px;
+            background: #111;
+            color: #fff;
+            box-sizing: border-box;
+        }
+
+        form select:focus {
             outline: none;
             border-color: #ffaa33;
             box-shadow: 0 0 8px #ffaa33;

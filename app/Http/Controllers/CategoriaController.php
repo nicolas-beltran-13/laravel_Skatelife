@@ -14,7 +14,7 @@ class CategoriaController extends Controller
     public function create()
     {
         $categorias = DB::table('categorias')->get();
-        return view('admin.categoria.create', compact('categorias'));
+        return view('admin.categorias.create', compact('categorias'));
     }
 
     /**

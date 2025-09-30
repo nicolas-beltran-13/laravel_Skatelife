@@ -43,16 +43,16 @@
         </div>
 
         <div class="form-group">
-            <label for="informacion">Información:</label>
-            <textarea class="form-control bg-dark text-white" id="informacion" name="informacion" rows="5" style="resize: vertical;" required>{{ old('informacion') }}</textarea>
+            <label for="informacion">Información breve:</label>
+            <input type="text" class="form-control bg-dark text-white" id="informacion" name="informacion" value="{{ old('informacion') }}" required>
         </div>
 
         <div class="form-group">
-            <label for="fk_idcategoria">Categoría:</label>
-            <select class="form-control bg-dark text-white" id="fk_idcategoria" name="fk_idcategoria" required>
+            <label for="categoria_id">Categoría:</label>
+            <select class="form-control bg-dark text-white" id="categoria_id" name="categoria_id" required>
                 <option value="">Seleccione una categoría</option>
                 @foreach($categorias as $categoria)
-                    <option value="{{ $categoria->pk_idcategoria }}" {{ old('fk_idcategoria') == $categoria->pk_idcategoria ? 'selected' : '' }}>
+                    <option value="{{ $categoria->id }}" {{ old('categoria_id') == $categoria->id ? 'selected' : '' }}>
                         {{ $categoria->NombreCategoria }}
                     </option>
                 @endforeach
@@ -60,6 +60,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+        <button type="button" class="btn btn-primary mt-3 ms-2" onclick="window.location='{{ route('admin.dashboard') }}'">Volver</button>
     </form>
 </div>
 @endsection

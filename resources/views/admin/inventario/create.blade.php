@@ -24,11 +24,11 @@
         @csrf
 
         <div class="form-group">
-            <label for="fk_idadministrador">Administrador:</label>
-            <select class="form-control" id="fk_idadministrador" name="fk_idadministrador" required>
+            <label for="administrador_id">Administrador:</label>
+            <select class="form-control bg-dark text-white" id="administrador_id" name="administrador_id" required>
                 <option value="">Seleccione un administrador</option>
                 @foreach($administradores as $admin)
-                    <option value="{{ $admin->pk_idadministrador }}" {{ old('fk_idadministrador') == $admin->pk_idadministrador ? 'selected' : '' }}>
+                    <option value="{{ $admin->id }}" {{ old('administrador_id') == $admin->id ? 'selected' : '' }}>
                         {{ $admin->nombre_completo }}
                     </option>
                 @endforeach
@@ -36,11 +36,11 @@
         </div>
 
         <div class="form-group">
-            <label for="fk_idproducto">Producto:</label>
-            <select class="form-control" id="fk_idproducto" name="fk_idproducto" required>
+            <label for="producto_id">Producto:</label>
+            <select class="form-control bg-dark text-white" id="producto_id" name="producto_id" required>
                 <option value="">Seleccione un producto</option>
                 @foreach($productos as $producto)
-                    <option value="{{ $producto->pk_idproducto }}" {{ old('fk_idproducto') == $producto->pk_idproducto ? 'selected' : '' }}>
+                    <option value="{{ $producto->id }}" {{ old('producto_id') == $producto->id ? 'selected' : '' }}>
                         {{ $producto->nombreproducto }}
                     </option>
                 @endforeach
@@ -49,7 +49,7 @@
 
         <div class="form-group">
             <label for="tipoMovimiento">Tipo de movimiento:</label>
-            <select class="form-control" id="tipoMovimiento" name="tipoMovimiento" required>
+            <select class="form-control bg-dark text-white" id="tipoMovimiento" name="tipoMovimiento" required>
                 <option value="Entrada" {{ old('tipoMovimiento') == 'Entrada' ? 'selected' : '' }}>Entrada</option>
                 <option value="Salida" {{ old('tipoMovimiento') == 'Salida' ? 'selected' : '' }}>Salida</option>
             </select>
@@ -71,6 +71,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+        <button type="button" class="btn btn-primary mt-3 ms-2" onclick="window.location='{{ route('admin.dashboard') }}'">Volver</button>
     </form>
 </div>
 @endsection

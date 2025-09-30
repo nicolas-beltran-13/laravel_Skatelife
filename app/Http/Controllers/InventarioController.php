@@ -29,8 +29,8 @@ class InventarioController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'fk_idadministrador' => 'required|exists:administradores,pk_idadministrador',
-            'fk_idproducto' => 'required|exists:tbl_producto,pk_idproducto',
+            'administrador_id' => 'required|exists:administradores,id',
+            'producto_id' => 'required|exists:productos,id',
             'tipoMovimiento' => 'required|in:Entrada,Salida',
             'fechaMovimiento' => 'required|date',
             'numeroFactura' => 'required|string|max:255',
@@ -38,8 +38,8 @@ class InventarioController extends Controller
         ]);
 
         $inventario = new Inventario();
-        $inventario->fk_idadministrador = $validated['fk_idadministrador'];
-        $inventario->fk_idproducto = $validated['fk_idproducto'];
+        $inventario->administrador_id = $validated['administrador_id'];
+        $inventario->producto_id = $validated['producto_id'];
         $inventario->tipoMovimiento = $validated['tipoMovimiento'];
         $inventario->fechaMovimiento = $validated['fechaMovimiento'];
         $inventario->numeroFactura = $validated['numeroFactura'];

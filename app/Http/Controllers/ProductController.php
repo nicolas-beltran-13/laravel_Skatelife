@@ -50,7 +50,7 @@ class ProductController extends Controller
             'imagen' => 'required|string|max:255',
             'cantidad' => 'required|integer',
             'informacion' => 'required|string',
-            'fk_idcategoria' => 'required|exists:tbl_categoria,pk_idcategoria',
+            'categoria_id' => 'required|exists:categorias,id',
         ]);
 
         $producto = new Producto();
@@ -59,7 +59,7 @@ class ProductController extends Controller
         $producto->imagen = $validated['imagen'];
         $producto->cantidad = $validated['cantidad'];
         $producto->informacion = $validated['informacion'];
-        $producto->fk_idcategoria = $validated['fk_idcategoria'];
+        $producto->categoria_id = $validated['categoria_id'];
         $producto->save();
 
         return redirect()->route('admin.products.create')->with('success', 'Producto registrado con éxito.');
