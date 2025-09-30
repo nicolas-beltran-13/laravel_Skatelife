@@ -39,7 +39,8 @@ use App\Http\Controllers\CartController;
 // Tienda y productos
 Route::get('/shop', function () {
     $productos = Producto::all();
-    return view('shop', compact('productos'));
+    $ultimosProductos = \App\Models\Producto::orderBy('created_at', 'desc')->take(5)->get();
+    return view('shop', compact('productos', 'ultimosProductos'));
 })->name('shop');
 
 Route::get('/detail', function () {
@@ -70,7 +71,8 @@ Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.stor
 
 // Admin dashboard
 Route::get('/admin-dashboard', function () {
-    return view('admin_dashboard');
+    $ultimosProductos = \App\Models\Producto::orderBy('created_at', 'desc')->take(5)->get();
+    return view('admin_dashboard', compact('ultimosProductos'));
 })->name('admin.dashboard');
 
 // Admin products
