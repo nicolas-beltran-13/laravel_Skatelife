@@ -138,8 +138,30 @@
         </div>
         <!-- Sidebar End -->
 
-        <!-- Shop Product Start -->
+<!-- Shop Product Start -->
         <div class="col-lg-9 col-md-12">
+
+            <!-- Últimos 5 productos ingresados -->
+            <div class="card border-primary shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Últimos 5 Productos Ingresados</h4>
+                </div>
+                <div class="card-body">
+                    @if(isset($ultimosProductos) && $ultimosProductos->count() > 0)
+                        <ul class="list-group list-group-flush">
+                            @foreach($ultimosProductos as $producto)
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ $producto->nombreproducto }}
+                                    <span class="badge bg-primary rounded-pill">{{ $producto->created_at->format('d/m/Y') }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p>No hay productos recientes.</p>
+                    @endif
+                </div>
+            </div>
+
             <div class="row pb-3">
                 <div class="col-12 pb-1">
                     <div class="d-flex align-items-center justify-content-between mb-4">
@@ -335,5 +357,5 @@
         <!-- Shop Product End -->
     </div>
 </div>
-<!-- Shop End -->
+
 @endsection
